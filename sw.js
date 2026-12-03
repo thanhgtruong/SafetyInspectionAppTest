@@ -3,7 +3,7 @@
 // IMPORTANT: when you change any file, bump the version below (v2, v3, …).
 // When you add or rename a file, update APP_FILES too (it must match the
 // <script> tags in index.html).
-const CACHE = 'my-list-v1';
+const CACHE = 'my-list-v2';
 
 const APP_FILES = [
   './',

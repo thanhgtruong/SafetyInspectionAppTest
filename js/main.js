@@ -3,7 +3,7 @@ $('f').addEventListener('submit', onAddSubmit);
 list.addEventListener('click', onListClick);
 list.addEventListener('keydown', onEditKeydown);
 list.addEventListener('focusout', onEditFocusout);
-$('crumbs').addEventListener('click', onCrumbsClick);
+$('equipment').addEventListener('click', onCrumbsClick);
 $('back').addEventListener('click', onBackClick);
 document.querySelectorAll('.filt').forEach(b => b.addEventListener('click', onFilterClick(b)));
 $('clear').addEventListener('click', onClearClick);

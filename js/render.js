@@ -19,7 +19,7 @@ function render(flip){
     ? 'Click an item to open it. Use ✎ to rename and × to delete.'
     : 'Open an item and tick off what’s done. An item is crossed off once everything inside it is done.')
     + ' Everything is saved in this browser.';
-  $('crumbs').innerHTML = isRoot ? '' : path.map((n, i) => i === path.length - 1
+  $('equipment').innerHTML = isRoot ? '' : path.map((n, i) => i === path.length - 1
     ? `<span class="here" aria-current="page">${esc(n.text)}</span>`
     : `<a href="#${n.id === 'root' ? '' : esc(n.id)}" data-go="${esc(n.id)}">${esc(n.text)}</a><span class="sep">›</span>`).join('');
 
