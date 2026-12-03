@@ -58,7 +58,7 @@
   </div>
   <p class="hint" id="hint">Click an item to open its own list. An item is crossed off once everything inside it is done. Use ✎ to rename. Everything is saved in this browser.</p>
 </div></main>
-<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
+<div class="equipmentBox" id="equipmentBox" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
   <!-- Order matters: config, dom and the helpers state.js calls (uid, node, load)
        must load before state.js; main.js must be last because it starts the app. -->
   <script src="js/config.js"></script>
@@ -79,7 +79,7 @@
   <script src="js/route.js"></script>
   <script src="js/go.js"></script>
   <script src="js/finishEdit.js"></script>
-  <script src="js/showToast.js"></script>
+  <script src="js/showEquipmentBox.js"></script>
   <script src="js/setMode.js"></script>
   <script src="js/showStart.js"></script>
   <script src="js/registerSW.js"></script>

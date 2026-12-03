@@ -7,5 +7,5 @@ function onUndoClick(){
     if (lastDeleted.batch) parent.children = lastDeleted.batch;
     else parent.children.splice(lastDeleted.index, 0, lastDeleted.item);
   }
-  state.lastDeleted = null; $('toast').hidden = true; save(); render();
+  state.lastDeleted = null; $('equipmentBox').hidden = true; save(); render();
 }

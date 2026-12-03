@@ -10,6 +10,6 @@ const state = {
   filter: 'all',
   editing: null,
   lastDeleted: null,
-  toastTimer: null,
+  equipmentBoxTimer: null,
   installPrompt: null  // saved "Install app" prompt, when the browser offers one
 };

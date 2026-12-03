@@ -3,7 +3,7 @@
 // IMPORTANT: when you change any file, bump the version below (v2, v3, …).
 // When you add or rename a file, update APP_FILES too (it must match the
 // <script> tags in index.html).
-const CACHE = 'my-list-v2';
+const CACHE = 'my-list-v4';
 
 const APP_FILES = [
   './',
@@ -32,7 +32,7 @@ const APP_FILES = [
   'js/route.js',
   'js/go.js',
   'js/finishEdit.js',
-  'js/showToast.js',
+  'js/showEquipmentBox.js',
   'js/setMode.js',
   'js/showStart.js',
   'js/registerSW.js',

@@ -3,9 +3,9 @@ function showStart(){
   state.mode = null;
   state.editing = null;
   delete document.body.dataset.mode;
-  document.title = 'My List';
+  document.title = 'Select Mode';
   $('app').hidden = true;
-  $('toast').hidden = true;
+  $('equipmentBox').hidden = true;
   $('start').hidden = false;
   $('start').querySelector('[data-mode]').focus();
 }

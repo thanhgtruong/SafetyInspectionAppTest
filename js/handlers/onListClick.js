@@ -13,7 +13,7 @@ function onListClick(e){
     const total = countAll(items[i]);
     state.lastDeleted = {parentId: state.currentId, item: items[i], index: i};
     items.splice(i, 1);
-    showToast(total ? `Deleted with ${total} item${total === 1 ? '' : 's'} inside` : 'Item deleted');
+    showEquipmentBox(total ? `Deleted with ${total} item${total === 1 ? '' : 's'} inside` : 'Item deleted');
   }
   save(); render();
 }

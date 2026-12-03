@@ -52,7 +52,7 @@ input::placeholder { color: var(--muted); }
 /* Elements that set their own display still need to hide */
 .back[hidden],
 .clear[hidden],
-.toast[hidden],
+.equipmentBox[hidden],
 form[hidden] { display: none; }
 
 /* ---------- Page layout ---------- */
@@ -372,8 +372,8 @@ li:hover .icon,
 
 .hint { margin-top: 14px; color: var(--muted); font-size: 13px; }
 
-/* ---------- Undo toast ---------- */
-.toast {
+/* ---------- Undo box (equipmentBox) ---------- */
+.equipmentBox {
   position: fixed;
   left: 50%;
   bottom: calc(24px + env(safe-area-inset-bottom));   /* clear the Android gesture bar */
@@ -388,7 +388,7 @@ li:hover .icon,
   color: var(--pad);
   box-shadow: 0 10px 30px var(--shadow);
 }
-.toast button { color: var(--bg); font-weight: 600; }
+.equipmentBox button { color: var(--bg); font-weight: 600; }
 
 /* ---------- Animation ---------- */
 .flip { animation: flip .22s ease-out; }
