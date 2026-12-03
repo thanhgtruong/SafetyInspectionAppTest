@@ -1,6 +1,6 @@
 {
-  "name": "My List",
-  "short_name": "My List",
+  "name": "Safety Inspection App",
+  "short_name": "Safety Inspection App",
   "description": "A simple checklist with edit and check modes.",
   "start_url": "./",
   "scope": "./",

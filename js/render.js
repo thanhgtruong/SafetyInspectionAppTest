@@ -4,7 +4,7 @@ function render(flip){
   const items = cur.children, atLimit = atLimitFor(path), layer = path.length;
   const canTick = atLimit && !edit;   // sub-items are ticked off in check mode only
 
-  document.title = isRoot ? 'My List' : cur.text;
+  document.title = isRoot ? 'Select Mode' : cur.text;
   $('title').textContent = cur.text;
   $('back').hidden = isRoot;
   $('modelabel').textContent = edit ? 'Edit mode' : 'Check mode';
