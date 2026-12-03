@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My List</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f6d860">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="band start" id="start" hidden><div class="wrap">
+  <h1>My list</h1>
+  <p class="sub">How do you want to use your list?</p>
+  <div class="modes">
+    <button class="mode-card" data-mode="edit">
+      <span class="mode-icon" aria-hidden="true">✎</span>
+      <b>Edit mode</b>
+      <span>Add, rename and delete items and sub-items.</span>
+    </button>
+    <button class="mode-card" data-mode="check">
+      <span class="mode-icon" aria-hidden="true">✓</span>
+      <b>Check mode</b>
+      <span>Open an item and tick off its sub-items.</span>
+    </button>
+  </div>
+  <button class="install" id="install" hidden>⤓ Install app</button>
+</div></section>
+<main class="band" id="app" hidden><div class="wrap">
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumbs"></nav>
+  <div class="head">
+    <button class="back" id="back" aria-label="Back to parent list" hidden>←</button>
+    <h1 id="title">My list</h1>
+    <div class="modebar">
+      <span class="modelabel" id="modelabel"></span>
+      <button class="switch" id="switch">Switch mode</button>
+    </div>
+  </div>
+  <p class="sub" id="sub">Type something and press Enter to add it.</p>
+  <div class="pad" id="pad">
+    <form id="f" autocomplete="off">
+      <label for="new" style="position:absolute;left:-9999px">New item</label>
+      <input id="new" type="text" placeholder="Add an item…" maxlength="200">
+      <button class="add" type="submit">Add</button>
+    </form>
+    <ul id="list" aria-live="polite"></ul>
+    <div class="foot">
+      <span class="count" id="count"></span>
+      <button class="filt" data-f="all" aria-pressed="true">All</button>
+      <button class="filt" data-f="active" aria-pressed="false">To do</button>
+      <button class="filt" data-f="done" aria-pressed="false">Done</button>
+      <button class="clear" id="clear">Clear done</button>
+    </div>
+  </div>
+  <p class="hint" id="hint">Click an item to open its own list. An item is crossed off once everything inside it is done. Use ✎ to rename. Everything is saved in this browser.</p>
+</div></main>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
+  <!-- Order matters: config, dom and the helpers state.js calls (uid, node, load)
+       must load before state.js; main.js must be last because it starts the app. -->
+  <script src="js/config.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/uid.js"></script>
+  <script src="js/node.js"></script>
+  <script src="js/load.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/esc.js"></script>
+  <script src="js/pathTo.js"></script>
+  <script src="js/atLimitFor.js"></script>
+  <script src="js/isDone.js"></script>
+  <script src="js/countAll.js"></script>
+  <script src="js/current.js"></script>
+  <script src="js/setFilter.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/route.js"></script>
+  <script src="js/go.js"></script>
+  <script src="js/finishEdit.js"></script>
+  <script src="js/showToast.js"></script>
+  <script src="js/setMode.js"></script>
+  <script src="js/showStart.js"></script>
+  <script src="js/registerSW.js"></script>
+  <script src="js/handlers/onAddSubmit.js"></script>
+  <script src="js/handlers/onListClick.js"></script>
+  <script src="js/handlers/onEditKeydown.js"></script>
+  <script src="js/handlers/onEditFocusout.js"></script>
+  <script src="js/handlers/onCrumbsClick.js"></script>
+  <script src="js/handlers/onBackClick.js"></script>
+  <script src="js/handlers/onFilterClick.js"></script>
+  <script src="js/handlers/onClearClick.js"></script>
+  <script src="js/handlers/onUndoClick.js"></script>
+  <script src="js/handlers/onModeClick.js"></script>
+  <script src="js/handlers/onSwitchClick.js"></script>
+  <script src="js/handlers/onInstallClick.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

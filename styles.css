@@ -1,0 +1,408 @@
+/* VOICE: plain, quick, friendly — a tool you open mid-use
+   IDEA: a yellow legal pad; each item flips to its own page
+   PICTURE: the ruled list itself, right under the title
+   COLOUR and TYPE: legal-pad yellow, near-black ink, red margin rule as accent; Archivo + Inter
+   LAYOUT: one centred column: breadcrumbs, title, pad (input, list, footer) */
+
+/* ---------- Theme ---------- */
+:root {
+  color-scheme: light dark;
+  --bg:     light-dark(#f6d860, #17150e);
+  --pad:    light-dark(#fff6c9, #24211a);
+  --ink:    light-dark(#1b1a17, #f3ecd2);
+  --muted:  light-dark(#6b6450, #a79f86);
+  --rule:   light-dark(#bcd3e8, #3a3728);
+  --red:    light-dark(#d8392b, #ff6a5a);
+  --chip:   light-dark(#f1e6a8, #322e22);
+  --card:   light-dark(#fffdf3, #2c2920);
+  --shadow: light-dark(rgba(60,45,0,.18), rgba(0,0,0,.5));
+  --sans: Inter, system-ui, sans-serif;
+  --display: Archivo, system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+}
+
+button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px var(--sans);
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+input::placeholder { color: var(--muted); }
+
+/* Elements that set their own display still need to hide */
+.back[hidden],
+.clear[hidden],
+.toast[hidden],
+form[hidden] { display: none; }
+
+/* ---------- Page layout ---------- */
+.band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px); }
+.wrap { max-width: 980px; margin: 0 auto; }
+
+/* ---------- Breadcrumbs ---------- */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  min-height: 24px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.crumbs a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--muted);
+}
+.crumbs a:hover { color: var(--red); border-color: var(--red); }
+.crumbs a,
+.crumbs .here { overflow-wrap: anywhere; }
+.crumbs .sep { padding: 0 6px; }
+
+/* ---------- Heading ---------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 6px;
+}
+h1 {
+  flex: 1 1 240px;
+  margin: 0;
+  font: 800 clamp(32px, 6vw, 48px)/1.05 var(--display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.back {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-top: 2px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-size: 22px;
+}
+.sub { margin: 0 0 22px; color: var(--muted); }
+
+/* ---------- Mode badge + switch ---------- */
+.modebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0 auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+.modelabel::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: 1px;
+}
+.switch { padding: 0 10px; border-color: var(--ink); font-size: 14px; }
+.switch:hover { color: var(--red); border-color: var(--red); }
+
+/* ---------- Start screen (choose a mode) ---------- */
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  max-width: 640px;
+}
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 170px;
+  padding: 20px;
+  background: var(--card);
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--rule);
+  text-align: left;
+  transition: transform .12s, box-shadow .12s;
+}
+.mode-card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--rule); }
+.mode-card b { font: 800 22px/1.2 var(--display); }
+.mode-card span:last-child { color: var(--muted); font-size: 15px; font-weight: 400; }
+.install {
+  margin-top: 20px;
+  padding: 0 14px;
+  border-color: var(--ink);
+  font-size: 14px;
+}
+.install:hover { color: var(--red); border-color: var(--red); }
+.mode-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 18px;
+}
+
+/* ---------- Pad (with red margin line) ---------- */
+.pad {
+  position: relative;
+  overflow: hidden;
+  background: var(--pad);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--shadow), 0 18px 40px -18px var(--shadow);
+}
+.pad::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52px;
+  width: 2px;
+  background: var(--red);
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* ---------- Add form ---------- */
+form {
+  display: flex;
+  gap: 8px;
+  padding: 14px 14px 14px 64px;
+  border-bottom: 2px solid var(--rule);
+}
+input[type=text] {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 2px dashed transparent;
+  background: transparent;
+  color: var(--ink);
+  font: 16px var(--sans);
+}
+input[type=text]:focus { outline: none; border-bottom-color: var(--red); }
+
+.add { background: var(--ink); color: var(--pad); font-weight: 600; }
+.add:hover { opacity: .88; }
+
+/* ---------- List of cards ---------- */
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin: 0;
+  padding: 18px 18px 18px 70px;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 44px 1fr 40px 40px;
+  grid-template-rows: auto 1fr;
+  min-height: 140px;
+  padding: 6px;
+  background: var(--card);
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--rule);
+  animation: in .18s ease-out;
+  transition: transform .12s, box-shadow .12s;
+}
+li:has(.open:not(.leaf):hover) { transform: translateY(-2px); box-shadow: 0 6px 0 var(--rule); }
+li.done { opacity: .72; }
+
+/* card grid placement: top row = check/status + rename + delete, second row = title */
+li > .chk,
+li > .status        { grid-row: 1; grid-column: 1 / 3; }
+li > [data-act=edit] { grid-row: 1; grid-column: 3; }
+li > .del           { grid-row: 1; grid-column: 4; }
+li > .open,
+li > .edit          { grid-row: 2; grid-column: 1 / -1; }
+
+.empty {
+  grid-column: 1 / -1;
+  display: block;
+  min-height: 0;
+  padding: 28px 8px;
+  background: none;
+  border: 2px dashed var(--rule);
+  box-shadow: none;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Card parts ---------- */
+.status {
+  align-self: center;
+  padding-left: 8px;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chk {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.chk span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+}
+li.done .chk span { background: var(--red); border-color: var(--red); color: #fff; }
+
+.open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-height: 84px;
+  padding: 6px 8px 8px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+.open:hover { background: var(--chip); }
+.open.leaf { cursor: default; }
+.open.leaf:hover { background: none; }
+.open .t { flex: 1; overflow-wrap: anywhere; }
+.open .meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+li.done .open .t { color: var(--muted); text-decoration: line-through; }
+
+.badge { flex: none; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.badge b {
+  margin-right: 4px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--chip);
+  color: var(--ink);
+  font-weight: 600;
+}
+.arrow { flex: none; color: var(--muted); font-size: 18px; }
+
+.edit {
+  align-self: start;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: 2px solid var(--red);
+  background: transparent;
+  color: var(--ink);
+  font: 16px var(--sans);
+}
+.edit:focus { outline: none; }
+
+.icon {
+  width: 40px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 17px;
+  opacity: .65;
+}
+li:hover .icon,
+.icon:focus-visible { opacity: 1; }
+.icon:hover { color: var(--ink); }
+.del:hover { color: var(--red); }
+
+/* ---------- Footer: count, filters, clear ---------- */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 10px 64px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.foot .count { margin-right: auto; }
+
+.filt,
+.clear { padding: 0 10px; font-size: 14px; }
+.filt[aria-pressed=true] { border-color: var(--ink); color: var(--ink); }
+.clear { color: var(--muted); }
+.clear:hover { color: var(--red); }
+
+.hint { margin-top: 14px; color: var(--muted); font-size: 13px; }
+
+/* ---------- Undo toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));   /* clear the Android gesture bar */
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 32px);
+  padding: 6px 6px 6px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--pad);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+.toast button { color: var(--bg); font-weight: 600; }
+
+/* ---------- Animation ---------- */
+.flip { animation: flip .22s ease-out; }
+@keyframes in   { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes flip { from { opacity: 0; transform: translateX(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  li, .pad, .mode-card { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .pad::before { left: 34px; }
+  form, .foot { padding-left: 44px; }
+  ul { padding: 14px 12px 14px 46px; gap: 10px; }
+  li { min-height: 110px; }
+}
