@@ -59,8 +59,8 @@ form[hidden] { display: none; }
 .band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px); }
 .wrap { max-width: 980px; margin: 0 auto; }
 
-/* ---------- Breadcrumbs ---------- */
-.crumbs {
+/* ---------- Equipment Items ---------- */
+.equipment {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -70,15 +70,15 @@ form[hidden] { display: none; }
   color: var(--muted);
   font-size: 14px;
 }
-.crumbs a {
+.equipment a {
   color: var(--ink);
   text-decoration: none;
   border-bottom: 1px solid var(--muted);
 }
-.crumbs a:hover { color: var(--red); border-color: var(--red); }
-.crumbs a,
-.crumbs .here { overflow-wrap: anywhere; }
-.crumbs .sep { padding: 0 6px; }
+.equipment a:hover { color: var(--red); border-color: var(--red); }
+.equipment a,
+.equipment .here { overflow-wrap: anywhere; }
+.equipment .sep { padding: 0 6px; }
 
 /* ---------- Heading ---------- */
 .head {
